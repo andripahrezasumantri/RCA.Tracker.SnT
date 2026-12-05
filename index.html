@@ -1,0 +1,2298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RCA TRACKER // ALL STORE KALIMANTAN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --surface: #FFFFFF;
+      --yellow: #FFE600;
+      --pink: #FF6B9E;
+      --cyan: #00E5FF;
+      --green: #00E676;
+      --orange: #FF9100;
+      --purple: #B388FF;
+      --black: #111111;
+      --border: 3px solid #111111;
+      --shadow: 5px 5px 0px #111111;
+      --shadow-sm: 3px 3px 0px #111111;
+      --shadow-lg: 8px 8px 0px #111111;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#111111 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--black);
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    code, .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* TOP HEADER */
+    header {
+      background: var(--yellow);
+      border-bottom: var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background: var(--black);
+      color: var(--yellow);
+      padding: 6px 12px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      border: 2px solid var(--black);
+    }
+
+    .clock-badge {
+      background: var(--surface);
+      color: var(--black);
+      padding: 6px 12px;
+      font-weight: 700;
+      font-size: 12.5px;
+      border: 2px solid var(--black);
+      box-shadow: 2px 2px 0px var(--black);
+      font-family: 'JetBrains Mono', monospace;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand h1 {
+      font-size: 22px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* NEO-BRUTALIST BUTTONS & INPUTS */
+    .btn {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      padding: 10px 16px;
+      border: var(--border);
+      background: var(--surface);
+      color: var(--black);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--black);
+    }
+
+    .btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 0px 0px 0px var(--black);
+    }
+
+    .btn-primary { background: var(--cyan); }
+    .btn-success { background: var(--green); }
+    .btn-warning { background: var(--orange); }
+    .btn-pink { background: var(--pink); }
+    .btn-purple { background: var(--purple); }
+    .btn-dark { background: var(--black); color: var(--yellow); }
+
+    select, input[type="text"], input[type="password"], input[type="date"], input[type="number"], textarea {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 500;
+      font-size: 14px;
+      padding: 10px 12px;
+      border: var(--border);
+      background: var(--surface);
+      color: var(--black);
+      box-shadow: var(--shadow-sm);
+      outline: none;
+      width: 100%;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      background: #FFFDF0;
+      box-shadow: 4px 4px 0px var(--black);
+    }
+
+    /* NAV TABS */
+    .nav-bar {
+      max-width: 1360px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      text-transform: uppercase;
+      padding: 12px 20px;
+      border: var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--black);
+      color: var(--yellow);
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--black);
+    }
+
+    /* GLOBAL WEEK SELECTOR BAR */
+    .week-control-box {
+      background: var(--cyan);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .week-control-box label {
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .week-control-box select {
+      width: auto;
+      min-width: 110px;
+      padding: 7px 10px;
+      font-weight: 700;
+    }
+
+    .week-range-pill {
+      background: var(--black);
+      color: #FFFFFF;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 1360px;
+      margin: 24px auto;
+      padding: 0 20px;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    /* KPI CARDS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      position: relative;
+    }
+
+    .kpi-card.bg-yellow { background: var(--yellow); }
+    .kpi-card.bg-pink { background: var(--pink); }
+    .kpi-card.bg-orange { background: var(--orange); }
+    .kpi-card.bg-green { background: var(--green); }
+    .kpi-card.bg-purple { background: var(--purple); }
+
+    .kpi-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .kpi-value {
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .kpi-sub {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* DASHBOARD PANELS */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 900px) {
+      .dash-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .panel-header h2 {
+      font-size: 18px;
+      text-transform: uppercase;
+    }
+
+    /* ADMIN TOOLBAR */
+    .admin-toolbar {
+      background: var(--purple);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    /* BAR CHARTS */
+    .bar-row {
+      margin-bottom: 14px;
+    }
+
+    .bar-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .bar-track {
+      height: 24px;
+      background: #EFEFEF;
+      border: 2px solid var(--black);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--cyan);
+      border-right: 2px solid var(--black);
+      transition: width 0.3s ease;
+    }
+
+    /* FILTER BAR */
+    .filter-bar {
+      background: var(--yellow);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .filter-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    /* RCA CARDS LIST */
+    .rca-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 22px;
+    }
+
+    @media (max-width: 480px) {
+      .rca-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .rca-card {
+      background: var(--surface);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .rca-card-top {
+      padding: 14px 16px;
+      border-bottom: var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #F7F7F7;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      border: 2px solid var(--black);
+      display: inline-block;
+    }
+
+    .badge-open { background: var(--pink); }
+    .badge-progress { background: var(--orange); }
+    .badge-closed { background: var(--green); }
+    .badge-area { background: var(--purple); }
+    .badge-week { background: var(--yellow); font-family: 'JetBrains Mono', monospace; }
+
+    .rca-card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .store-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .rca-field {
+      background: #FAFAFA;
+      border: 2px solid var(--black);
+      padding: 10px;
+    }
+
+    .rca-field-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #444;
+      margin-bottom: 4px;
+    }
+
+    .rca-field-text {
+      font-size: 13.5px;
+      line-height: 1.45;
+      white-space: pre-line;
+    }
+
+    .photo-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 4px;
+    }
+
+    .photo-thumb-wrap {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      border: 2px solid var(--black);
+      box-shadow: 2px 2px 0px var(--black);
+      cursor: pointer;
+      overflow: hidden;
+      background: #EFEFEF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .photo-thumb-wrap:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--black);
+    }
+
+    .photo-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-thumb-badge {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(17,17,17,0.86);
+      color: var(--yellow);
+      font-size: 9.5px;
+      font-weight: 700;
+      text-align: center;
+      padding: 2px 0;
+      letter-spacing: 0.3px;
+    }
+
+    .rca-card-footer {
+      padding: 12px 16px;
+      border-top: var(--border);
+      background: #F7F7F7;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg);
+      border: var(--border);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 780px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      background: var(--yellow);
+      border-bottom: var(--border);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .preset-bar {
+      background: #FFF9C4;
+      border: 2px solid var(--black);
+      padding: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .preset-bar-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      width: 100%;
+      margin-bottom: 2px;
+    }
+
+    .btn-preset {
+      padding: 6px 10px;
+      font-size: 11px;
+      box-shadow: 2px 2px 0px var(--black);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .upload-zone {
+      border: 3px dashed var(--black);
+      background: var(--surface);
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .upload-zone:hover {
+      background: #FFF9C4;
+    }
+
+    .preview-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .preview-item {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      border: 2px solid var(--black);
+      box-shadow: 3px 3px 0px var(--black);
+    }
+
+    .preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .preview-remove {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--pink);
+      border: 2px solid var(--black);
+      font-weight: 700;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* TABLE */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--border);
+      box-shadow: var(--shadow);
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 2px solid var(--black);
+      border-right: 2px solid var(--black);
+      font-size: 13.5px;
+    }
+
+    th {
+      background: var(--yellow);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* LIGHTBOX FOTO BESAR DI DALAM APLIKASI */
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 74vh;
+      width: auto;
+      height: auto;
+      border: var(--border);
+      box-shadow: var(--shadow);
+      display: block;
+      margin: 0 auto;
+      background: #1A1A1A;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--black);
+      color: var(--yellow);
+      border: 3px solid var(--yellow);
+      padding: 14px 20px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      z-index: 200;
+      display: none;
+    }
+
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.82);
+      color: var(--yellow);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 300;
+      gap: 14px;
+      text-align: center;
+      padding: 20px;
+    }
+    .loading-overlay.open { display: flex; }
+    .loading-box {
+      background: var(--black);
+      border: 4px solid var(--yellow);
+      box-shadow: 6px 6px 0px var(--cyan);
+      padding: 24px 32px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <span class="brand-badge">SNT KALIMANTAN</span>
+      <span class="clock-badge" id="liveClockBadge">🕒 MEMUAT WAKTU...</span>
+      <h1>Weekly RCA Tracker</h1>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-success" onclick="openRcaModal()">+ Input RCA Baru</button>
+      <button class="btn btn-warning" onclick="syncNowFromCloud()">🔄 Refresh Data</button>
+      <button class="btn btn-primary" onclick="exportPDF()">📄 Export to PDF</button>
+      <button class="btn btn-dark" id="adminHeaderBtn" onclick="openAdminGate()">🔐 ADMIN</button>
+    </div>
+  </header>
+
+  <div class="nav-bar">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard', this)">📊 Dashboard Monitoring</button>
+      <button class="tab-btn" data-tab="tracker" onclick="switchTab('tracker', this)">📋 Tracking RCA & Bukti</button>
+    </div>
+
+    <div class="week-control-box">
+      <label>Tahun:</label>
+      <select id="globalYearSelect" onchange="onGlobalYearChange()"></select>
+      <label>Week (Sen–Min):</label>
+      <select id="globalWeekSelect" onchange="onGlobalWeekChange()"></select>
+      <span class="week-range-pill" id="globalWeekRangeLabel">Loading...</span>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- ==================== 1. DASHBOARD MONITORING ==================== -->
+    <section id="view-dashboard" class="view-section active">
+      <div class="kpi-grid">
+        <div class="kpi-card bg-yellow">
+          <div class="kpi-title">Total RCA (<span id="kpiPeriodLabel">Week Ini</span>)</div>
+          <div class="kpi-value" id="kpiTotal">0</div>
+          <div class="kpi-sub" id="kpiStoreCount">0 Store Terlibat</div>
+        </div>
+        <div class="kpi-card bg-pink">
+          <div class="kpi-title">Status: OPEN</div>
+          <div class="kpi-value" id="kpiOpen">0</div>
+          <div class="kpi-sub">Butuh tindakan segera</div>
+        </div>
+        <div class="kpi-card bg-orange">
+          <div class="kpi-title">Status: ON PROGRESS</div>
+          <div class="kpi-value" id="kpiProgress">0</div>
+          <div class="kpi-sub">Action plan berjalan</div>
+        </div>
+        <div class="kpi-card bg-green">
+          <div class="kpi-title">Status: CLOSED</div>
+          <div class="kpi-value" id="kpiClosed">0</div>
+          <div class="kpi-sub" id="kpiCloseRate">Completion Rate: 0%</div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Distribusi RCA per Area Kalimantan</h2>
+            <span class="badge badge-week" id="dashAreaBadge">ALL WEEK</span>
+          </div>
+          <div id="areaChartContainer"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Top Kategori Masalah</h2>
+            <span class="badge badge-area">ANALISA</span>
+          </div>
+          <div id="categoryChartContainer"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Highlight RCA Terbaru & Prioritas</h2>
+          <button class="btn btn-primary" onclick="switchTab('tracker', document.querySelector('[data-tab=tracker]'))">Lihat Semua RCA →</button>
+        </div>
+        <div id="recentRcaTableWrap" class="table-wrap" style="box-shadow:none; border:2px solid #111;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. TRACKING RCA & BUKTI ==================== -->
+    <section id="view-tracker" class="view-section">
+      <div class="filter-bar">
+        <div class="filter-group">
+          <label>Filter Area</label>
+          <select id="filterArea" onchange="renderRcaList()">
+            <option value="ALL">Semua Area Kalimantan</option>
+            <option value="Kalsel">Kalimantan Selatan (Kalsel)</option>
+            <option value="Kaltim">Kalimantan Timur (Kaltim)</option>
+            <option value="Kalteng">Kalimantan Tengah (Kalteng)</option>
+            <option value="Kalbar">Kalimantan Barat (Kalbar)</option>
+            <option value="Kaltara">Kalimantan Utara (Kaltara)</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Filter Store</label>
+          <select id="filterStore" onchange="renderRcaList()">
+            <option value="ALL">Semua Store</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Filter Status</label>
+          <select id="filterStatus" onchange="renderRcaList()">
+            <option value="ALL">Semua Status</option>
+            <option value="Open">Open</option>
+            <option value="On Progress">On Progress</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Cari Masalah / PIC</label>
+          <input type="text" id="filterSearch" placeholder="Ketik kata kunci..." oninput="renderRcaList()">
+        </div>
+      </div>
+
+      <div id="rcaCardsContainer" class="rca-grid"></div>
+    </section>
+
+    <!-- ==================== 3. PANEL ADMIN (TERKUNCI PASSWORD) ==================== -->
+    <section id="view-admin" class="view-section">
+      <div class="admin-toolbar">
+        <div>
+          <strong style="font-size:16px; text-transform:uppercase;">🔓 PANEL ADMINISTRATOR — SNT KALIMANTAN</strong>
+          <div style="font-size:12.5px; margin-top:3px;">Akses khusus pengelolaan Master Store, Database Google Sheet, Backup JSON & Status API.</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a class="btn btn-primary" href="https://docs.google.com/spreadsheets/d/1aTkI7tbE-pm4eZ7sO2zeaFQ_azTPbGtJGtwuPXx4jlY/edit" target="_blank">📊 Buka Google Sheet ↗</a>
+          <button class="btn btn-pink" onclick="exportJSON()">💾 Backup JSON</button>
+          <button class="btn btn-dark" onclick="lockAdminPanel()">🔒 Kunci Admin</button>
+        </div>
+      </div>
+
+      <div class="admin-subtabs">
+        <button class="tab-btn active" id="subtabStoresBtn" onclick="switchAdminSubtab('stores')">🏪 Master Store Kalimantan</button>
+        <button class="tab-btn" id="subtabApiBtn" onclick="switchAdminSubtab('api')">☁️ Status API & Database</button>
+      </div>
+
+      <!-- SUB-PANEL A: MASTER STORE KALIMANTAN -->
+      <div id="adminSubStores">
+        <div class="panel" style="margin-bottom:24px;">
+          <div class="panel-header">
+            <h2>Tambah / Kelola Master Store Kalimantan</h2>
+          </div>
+          <form onsubmit="addStore(event)" class="form-grid">
+            <div class="form-group">
+              <label>Kode Store</label>
+              <input type="text" id="newStoreCode" placeholder="Contoh: 311" required>
+            </div>
+            <div class="form-group">
+              <label>Nama Store</label>
+              <input type="text" id="newStoreName" placeholder="Contoh: MDS DUTA MALL BANJARMASIN" required>
+            </div>
+            <div class="form-group">
+              <label>Area Provinsi</label>
+              <select id="newStoreArea" required>
+                <option value="Kalsel">Kalsel (Kalimantan Selatan)</option>
+                <option value="Kaltim">Kaltim (Kalimantan Timur)</option>
+                <option value="Kalteng">Kalteng (Kalimantan Tengah)</option>
+                <option value="Kalbar">Kalbar (Kalimantan Barat)</option>
+                <option value="Kaltara">Kaltara (Kalimantan Utara)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Kota / Kabupaten</label>
+              <input type="text" id="newStoreCity" placeholder="Contoh: Banjarmasin" required>
+            </div>
+            <div class="form-group">
+              <label>Area Manager / PIC Utama</label>
+              <input type="text" id="newStorePic" placeholder="Nama AM / PIC" required>
+            </div>
+            <div class="form-group" style="display:flex; align-items:end;">
+              <button type="submit" class="btn btn-success" style="width:100%; justify-content:center;">+ Simpan Store Baru</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kode Store</th>
+                <th>Nama Store</th>
+                <th>Area</th>
+                <th>Kota/Kab</th>
+                <th>AM / PIC</th>
+                <th>Total RCA</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="storeTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL B: STATUS API & DATABASE -->
+      <div id="adminSubApi" style="display:none;">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Status API & Integrasi Google Sheets</h2>
+            <span class="badge badge-closed" id="adminApiStatusBadge">MENGECEK...</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:16px; line-height:1.6;">
+            <p>Aplikasi <strong>Standalone HTML</strong> ini menyimpan data RCA dan foto bukti terkompresi langsung di database Google Sheets agar user lain dapat melihat thumbnail & foto besar langsung di aplikasi tanpa perlu akses ke Google Drive.</p>
+            <div class="rca-field" style="background:#E0F7FA;">
+              <div class="rca-field-label">1. Endpoint Google Apps Script REST API</div>
+              <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+                <code class="mono" style="background:#FFF; padding:6px 10px; border:2px solid #111; word-break:break-all;">https://script.google.com/macros/s/AKfycby8lHIJJwU8yvVyOQDotlX9HG-zNWCRe895HzbyoLD71NgI5glUJTL5dea4_HA8jExy/exec</code>
+                <button class="btn btn-warning" onclick="syncNowFromCloud()">🔄 Tes Koneksi & Sync Sekarang</button>
+              </div>
+            </div>
+            <div class="rca-field" style="background:#FFF9C4;">
+              <div class="rca-field-label">2. Database Google Sheets</div>
+              <p style="margin-top:6px;">Semua catatan RCA dan foto bukti tersimpan di tab <code>RCA_Records</code> dan data toko di tab <code>Master_Store</code>.</p>
+              <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:10px;">
+                <a class="btn btn-primary" href="https://docs.google.com/spreadsheets/d/1aTkI7tbE-pm4eZ7sO2zeaFQ_azTPbGtJGtwuPXx4jlY/edit" target="_blank">Buka Database Google Sheets ↗</a>
+                <button class="btn btn-pink" onclick="exportJSON()">💾 Download Backup JSON</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==================== MODAL PASSWORD ADMIN ==================== -->
+  <div class="modal-backdrop" id="adminPasswordModal" onclick="if(event.target===this) closeAdminPasswordModal()">
+    <div class="modal-box" style="max-width:440px;">
+      <div class="modal-header" style="background:var(--black); color:var(--yellow);">
+        <h2 style="font-size:17px; text-transform:uppercase;">🔐 Verifikasi Akses Admin</h2>
+        <button class="btn btn-pink" onclick="closeAdminPasswordModal()" style="padding:4px 10px;">✕</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="verifyAdminPassword(event)" style="display:flex; flex-direction:column; gap:14px;">
+          <p style="font-size:13.5px; line-height:1.5;">Masukkan password Admin untuk membuka akses <strong>Google Sheet, Backup JSON, Master Store Kalimantan,</strong> dan <strong>Status API & Database</strong>.</p>
+          <div class="form-group">
+            <label>Password Admin</label>
+            <input type="password" id="adminPasswordInput" placeholder="Ketik password..." required autocomplete="off">
+          </div>
+          <div id="adminPasswordError" style="display:none; background:var(--pink); border:2px solid #111; padding:8px 12px; font-weight:700; font-size:12.5px;">
+            ❌ Password salah! Silakan coba lagi.
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:4px;">
+            <button type="button" class="btn" onclick="closeAdminPasswordModal()">Batal</button>
+            <button type="submit" class="btn btn-success">🔓 Buka Panel Admin</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL FORM RCA ==================== -->
+  <div class="modal-backdrop" id="rcaModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modalTitle" style="font-size:18px; text-transform:uppercase;">Input Weekly RCA Baru</h2>
+        <button class="btn btn-pink" onclick="closeRcaModal()" style="padding:6px 12px;">✕ Tutup</button>
+      </div>
+      <div class="modal-body">
+        <div class="preset-bar">
+          <span class="preset-bar-label">💡 Isi Cepat Usulan Jawaban (Klik untuk mencoba skenario):</span>
+          <button type="button" class="btn btn-primary btn-preset" onclick="applyRcaPreset('all')">Gabungan Semua Opsi</button>
+          <button type="button" class="btn btn-warning btn-preset" onclick="applyRcaPreset('upt')">Transaksi & UPT</button>
+          <button type="button" class="btn btn-pink btn-preset" onclick="applyRcaPreset('tiktok')">Live TikTok</button>
+          <button type="button" class="btn btn-purple btn-preset" onclick="applyRcaPreset('awareness')">Brand Awareness</button>
+          <button type="button" class="btn btn-success btn-preset" onclick="applyRcaPreset('turnover')">Turnover Tim</button>
+        </div>
+
+        <form id="rcaForm" onsubmit="saveRca(event)" class="form-grid">
+          <input type="hidden" id="editRcaId">
+
+          <div class="form-group">
+            <label>Tahun</label>
+            <select id="formYear" onchange="updateFormWeekOptions()" required></select>
+          </div>
+
+          <div class="form-group">
+            <label>Week (Senin – Minggu)</label>
+            <select id="formWeek" onchange="updateFormWeekPreview()" required></select>
+          </div>
+
+          <div class="form-full">
+            <div class="week-range-pill" id="formWeekRangePreview" style="display:inline-block;">Periode: -</div>
+          </div>
+
+          <div class="form-group">
+            <label>Pilih Store Kalimantan</label>
+            <select id="formStore" required></select>
+          </div>
+
+          <div class="form-group">
+            <label>Tanggal Temuan</label>
+            <input type="date" id="formDate" required>
+          </div>
+
+          <div class="form-group">
+            <label>Kategori Masalah</label>
+            <select id="formCategory" required>
+              <option value="Operasional & SOP">Operasional & SOP</option>
+              <option value="Stok & Inventory">Stok & Inventory</option>
+              <option value="Display & Visual Merchandising">Display & Visual Merchandising</option>
+              <option value="Sistem POS & IT">Sistem POS & IT</option>
+              <option value="SDM & Pelayanan">SDM & Pelayanan</option>
+              <option value="Fasilitas & Kebersihan Store">Fasilitas & Kebersihan Store</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Status Progres</label>
+            <select id="formStatus" required>
+              <option value="Open">Open</option>
+              <option value="On Progress">On Progress</option>
+              <option value="Closed">Closed</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>PIC Penanggung Jawab</label>
+            <input type="text" id="formPic" placeholder="Contoh: Reza (Store Leader / PIC) • Host Live • Tim HR/Store" required>
+          </div>
+
+          <div class="form-group">
+            <label>Target Selesai (Due Date)</label>
+            <input type="date" id="formDueDate" required>
+          </div>
+
+          <div class="form-group form-full">
+            <label>Deskripsi Temuan / Masalah</label>
+            <textarea id="formIssue" rows="3" placeholder="Contoh: Transaksi/UPT rendah (mis. UPT 1,35 < target 2,0); Live TikTok viewers sepi & konversi rendah; brand awareness lokal kurang; atau turnover staf memicu beban shift." required></textarea>
+          </div>
+
+          <div class="form-group form-full">
+            <label>Root Cause Analysis (Akar Masalah)</label>
+            <textarea id="formRootCause" rows="3" placeholder="Contoh: Minim cross-selling/pairing di kasir & display; rundown/hook & jadwal Live TikTok belum terstruktur; aktivasi lokal & signage belum konsisten; atau onboarding & rotasi shift staf belum optimal." required></textarea>
+          </div>
+
+          <div class="form-group form-full">
+            <label>Action Plan (Rencana Perbaikan)</label>
+            <textarea id="formActionPlan" rows="3" placeholder="Contoh: Latih penawaran add-on & tata rak impuls; susun rundown + jadwal Live TikTok rutin; jalankan konten/aktivasi lokal & rapikan signage; terapkan buddy system 14 hari & jadwal shift adil." required></textarea>
+          </div>
+
+          <div class="form-group form-full">
+            <label>Hasil / Evaluasi Implementasi</label>
+            <textarea id="formResult" rows="2" placeholder="Contoh: UPT & transaksi meningkat; viewers/order Live TikTok naik; jangkauan/kunjungan baru bertambah; dan turnover terkendali dengan tim lebih siap."></textarea>
+          </div>
+
+          <div class="form-group form-full">
+            <label>Upload Foto Bukti (Berapapun ukurannya otomatis disesuaikan ke aplikasi)</label>
+            <div class="upload-zone" onclick="document.getElementById('photoInput').click()">
+              <strong>📸 KLIK UNTUK UPLOAD FOTO BUKTI</strong>
+              <p style="font-size:12px; margin-top:4px;">Mendukung foto ukuran berapa pun (JPG, PNG, WEBP) • Otomatis di-resize & dioptimalkan untuk tampilan aplikasi</p>
+              <input type="file" id="photoInput" accept="image/*" multiple style="display:none" onchange="handlePhotoUpload(event)">
+            </div>
+            <div class="preview-grid" id="photoPreviewGrid"></div>
+          </div>
+
+          <div class="form-full" style="display:flex; justify-content:flex-end; gap:12px; margin-top:8px;">
+            <button type="button" class="btn" onclick="closeRcaModal()">Batal</button>
+            <button type="submit" class="btn btn-success">💾 Simpan Data RCA</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL LIGHTBOX FOTO BESAR ==================== -->
+  <div class="modal-backdrop" id="lightboxModal" onclick="this.classList.remove('open')">
+    <div class="modal-box" style="max-width:920px; background:#111; color:#FFF;" onclick="event.stopPropagation()">
+      <div class="modal-header" style="color:#111;">
+        <strong id="lightboxCaption">Bukti Foto RCA</strong>
+        <button class="btn btn-pink" onclick="document.getElementById('lightboxModal').classList.remove('open')" style="padding:5px 12px;">✕ Tutup</button>
+      </div>
+      <div class="modal-body" style="text-align:center;">
+        <img id="lightboxImage" class="lightbox-img" src="" alt="Foto Bukti Ukuran Besar">
+        <div class="lightbox-nav">
+          <button type="button" class="btn btn-warning" id="prevPhotoBtn" onclick="stepLightboxPhoto(-1)">← Foto Sebelumnya</button>
+          <span class="mono" id="lightboxCounter" style="font-weight:700; color:var(--yellow);">Foto 1 / 1</span>
+          <button type="button" class="btn btn-primary" id="nextPhotoBtn" onclick="stepLightboxPhoto(1)">Foto Berikutnya →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-box">
+      <div style="font-size:20px; margin-bottom:6px;">⏳ MENYINKRONKAN KE DATABASE...</div>
+      <div id="loadingSubText" style="font-size:13px; color:#FFF;">Mohon tunggu sebentar, sedang memproses data & menyesuaikan foto...</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg"></div>
+
+  <script>
+    // =========================================================================
+    // 1. KONFIGURASI ENDPOINT APPS SCRIPT REST API & KEAMANAN ADMIN
+    // =========================================================================
+    const GAS_API_URL = "https://script.google.com/macros/s/AKfycby8lHIJJwU8yvVyOQDotlX9HG-zNWCRe895HzbyoLD71NgI5glUJTL5dea4_HA8jExy/exec";
+    const ADMIN_SECRET = "hidup bahagia";
+
+    const CACHE_KEY_STORES = "snt_kalimantan_cache_stores_v2";
+    const CACHE_KEY_RCAS = "snt_kalimantan_cache_rcas_v2";
+
+    let storesData = [];
+    let rcaData = [];
+    let currentEditingPhotos = [];
+    let isCloudConnected = false;
+    let isAdminUnlocked = false;
+
+    let activeLightboxPhotos = [];
+    let activeLightboxIndex = 0;
+    let activeLightboxTitle = '';
+
+    // =========================================================================
+    // 1B. PRESET USULAN JAWABAN (GABUNGAN & PER SKENARIO)
+    // =========================================================================
+    const RCA_PRESETS = {
+      all: {
+        category: 'Operasional & SOP',
+        pic: 'Reza (Store Leader / PIC)',
+        issue: 'Transaksi/UPT rendah (mis. UPT 1,35 < target 2,0); Live TikTok viewers sepi & konversi rendah; brand awareness lokal kurang; dan turnover staf memicu beban shift.',
+        rootCause: 'Minim cross-selling/pairing di kasir & display; rundown/hook & jadwal Live TikTok belum terstruktur; aktivasi lokal & signage belum konsisten; dan onboarding & rotasi shift staf belum optimal.',
+        actionPlan: 'Latih penawaran add-on & tata rak impuls; susun rundown + jadwal Live TikTok rutin; jalankan konten/aktivasi lokal & rapikan signage; terapkan buddy system 14 hari & jadwal shift adil.',
+        result: 'UPT & transaksi meningkat; viewers/order Live TikTok naik; jangkauan/kunjungan baru bertambah; dan turnover terkendali dengan tim lebih siap.'
+      },
+      upt: {
+        category: 'Operasional & SOP',
+        pic: 'Store Leader & Kasir/Floor Team',
+        issue: 'Jumlah transaksi harian turun 18% dibanding rata-rata bulan lalu dan UPT (Unit Per Transaction) stagnan di 1,35 (target >= 2,0), padahal traffic pengunjung store cukup ramai di akhir pekan.',
+        rootCause: '1) Tim kasir dan floor staff jarang menawarkan item cross-selling/add-on saat pelanggan memilih atau membayar. 2) Produk pelengkap/bundling tidak diletakkan dekat area kasir/fitting room.',
+        actionPlan: '1) Briefing singkat tiap shift untuk melatih penawaran add-on/pairing (target +1 item per transaksi). 2) Siapkan rak impuls/cross-selling di dekat kasir & fitting room dengan harga jelas dan paket hemat.',
+        result: 'UPT naik dari 1,35 menjadi 1,85 dan jumlah transaksi weekend meningkat 12% setelah penempatan rak add-on serta script penawaran tim dijalankan konsisten.'
+      },
+      tiktok: {
+        category: 'Display & Visual Merchandising',
+        pic: 'Host Live & PIC Konten Store',
+        issue: 'Sesi Live TikTok berjalan 2 jam per hari namun rata-rata viewers di bawah 25 orang dan konversi keranjang/order masih sangat rendah karena alur penyampaian cenderung monoton.',
+        rootCause: '1) Isi konten Live belum punya hook 10 detik pertama, rundown segmen (demo pakai, cek detail bahan, promo flash), dan call-to-action yang jelas. 2) Host berganti tanpa panduan poin keunggulan produk serta pencahayaan/audio kurang optimal.',
+        actionPlan: '1) Susun rundown Live 60-90 menit dengan segmen hook, try-on/detail produk, tanya-jawab real-time, dan penawaran voucher/bundle. 2) Siapkan cheat-sheet fitur produk per SKU, perbaiki lighting/mic, dan latih 2 host cadangan.',
+        result: 'Rata-rata viewers Live meningkat menjadi 70-110 orang dengan watch-time lebih panjang dan pesanan masuk dari Live naik signifikan selama minggu evaluasi.'
+      },
+      awareness: {
+        category: 'Display & Visual Merchandising',
+        pic: 'PIC Promosi & Store Leader',
+        issue: 'Banyak pengunjung mall dan warga sekitar area store yang belum mengenali identitas brand/toko serta program promo aktif, sehingga awareness lokal masih rendah di luar pelanggan lama.',
+        rootCause: '1) Aktivasi promosi lokal (komunitas sekitar, konten pendek lokal, kolaborasi mikro-creator/event area) belum berjalan rutin. 2) Signage/tampilan depan toko kurang menonjolkan value proposition dan promo yang sedang berjalan.',
+        actionPlan: '1) Jalankan minimal 4 konten pendek lokal/minggu (spot sekitar kota, tips gaya/produk, info event/promo) dan ajak pelanggan/komunitas tag akun store. 2) Pasang materi promo/signage depan toko yang rapi, kontras, dan mudah dibaca dari jarak jauh.',
+        result: 'Jangkauan konten lokal dan kunjungan pelanggan baru yang menyebut tahu dari media sosial/aktivasi area meningkat, diikuti pertumbuhan repeat visit.'
+      },
+      turnover: {
+        category: 'SDM & Pelayanan',
+        pic: 'Store Leader & PIC SDM/Area',
+        issue: 'Turnover karyawan/staf di store mencapai 2 orang dalam 2 bulan terakhir sehingga beban shift menumpuk pada tim tersisa dan pelayanan di jam sibuk menjadi kurang maksimal.',
+        rootCause: '1) Onboarding karyawan baru masih serba cepat tanpa checklist pendampingan bertahap di minggu pertama. 2) Kelelahan akibat lembur/perubahan jadwal mendadak dan kurangnya sesi check-in/apresiasi mingguan memicu ketidaknyamanan kerja.',
+        actionPlan: '1) Terapkan buddy system & checklist onboarding 14 hari untuk setiap staf baru agar cepat paham SOP dan percaya diri. 2) Susun jadwal shift lebih terprediksi, atur rotasi beban kerja adil, dan lakukan 1-on-1 check-in singkat tiap minggu untuk deteksi kendala lebih awal.',
+        result: 'Tidak ada pengunduran diri baru pada periode berjalan, staf baru lebih cepat mandiri melayani, dan kepuasan/keterikatan tim membaik.'
+      }
+    };
+
+    function applyRcaPreset(key) {
+      const p = RCA_PRESETS[key];
+      if (!p) return;
+      document.getElementById('formCategory').value = p.category;
+      document.getElementById('formPic').value = p.pic;
+      document.getElementById('formIssue').value = p.issue;
+      document.getElementById('formRootCause').value = p.rootCause;
+      document.getElementById('formActionPlan').value = p.actionPlan;
+      document.getElementById('formResult').value = p.result;
+      showToast('💡 Contoh usulan jawaban diterapkan ke form!');
+    }
+
+    // =========================================================================
+    // 2. REAL-TIME CLOCK & HARI (UPDATE TIAP DETIK)
+    // =========================================================================
+    function startLiveClock() {
+      const days = ['MINGGU', 'SENIN', 'SELASA', 'RABU', 'KAMIS', 'JUMAT', 'SABTU'];
+      const months = ['JAN', 'FEB', 'MAR', 'APR', 'MEI', 'JUN', 'JUL', 'AGS', 'SEP', 'OKT', 'NOV', 'DES'];
+
+      function tick() {
+        const now = new Date();
+        const dayName = days[now.getDay()];
+        const dd = String(now.getDate()).padStart(2, '0');
+        const mm = months[now.getMonth()];
+        const yyyy = now.getFullYear();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const min = String(now.getMinutes()).padStart(2, '0');
+        const ss = String(now.getSeconds()).padStart(2, '0');
+
+        const el = document.getElementById('liveClockBadge');
+        if (el) {
+          el.textContent = `🕒 ${dayName}, ${dd} ${mm} ${yyyy} • ${hh}:${min}:${ss}`;
+        }
+      }
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    function setLoading(show, subText = 'Mohon tunggu sebentar, sedang memproses data & menyesuaikan foto...') {
+      const el = document.getElementById('loadingOverlay');
+      document.getElementById('loadingSubText').textContent = subText;
+      if (show) el.classList.add('open');
+      else el.classList.remove('open');
+    }
+
+    function updateApiStatusUI(online, note = '') {
+      isCloudConnected = online;
+      const adminBadge = document.getElementById('adminApiStatusBadge');
+      if (adminBadge) {
+        if (online) {
+          adminBadge.textContent = '☁️ CLOUD API TERHUBUNG';
+          adminBadge.className = 'badge badge-closed';
+        } else {
+          adminBadge.textContent = note || '⚠️ OFFLINE CACHE MODE';
+          adminBadge.className = 'badge badge-progress';
+        }
+      }
+    }
+
+    // =========================================================================
+    // 3. KONTROL TOMBOL ADMIN (PASSWORD: "hidup bahagia")
+    // =========================================================================
+    function openAdminGate() {
+      if (isAdminUnlocked) {
+        showAdminView();
+        return;
+      }
+      document.getElementById('adminPasswordInput').value = '';
+      document.getElementById('adminPasswordError').style.display = 'none';
+      document.getElementById('adminPasswordModal').classList.add('open');
+      setTimeout(() => document.getElementById('adminPasswordInput').focus(), 80);
+    }
+
+    function closeAdminPasswordModal() {
+      document.getElementById('adminPasswordModal').classList.remove('open');
+    }
+
+    function verifyAdminPassword(e) {
+      e.preventDefault();
+      const inputVal = document.getElementById('adminPasswordInput').value;
+      if (inputVal === ADMIN_SECRET) {
+        isAdminUnlocked = true;
+        closeAdminPasswordModal();
+        const btn = document.getElementById('adminHeaderBtn');
+        btn.textContent = '🔓 ADMIN AKTIF';
+        btn.className = 'btn btn-purple';
+        showAdminView();
+        showToast('🔓 Mode Admin berhasil dibuka!');
+      } else {
+        document.getElementById('adminPasswordError').style.display = 'block';
+        document.getElementById('adminPasswordInput').select();
+      }
+    }
+
+    function showAdminView() {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('view-admin').classList.add('active');
+      switchAdminSubtab('stores');
+    }
+
+    function lockAdminPanel() {
+      isAdminUnlocked = false;
+      const btn = document.getElementById('adminHeaderBtn');
+      btn.textContent = '🔐 ADMIN';
+      btn.className = 'btn btn-dark';
+      switchTab('dashboard', document.querySelector('[data-tab="dashboard"]'));
+      showToast('🔒 Panel Admin dikunci kembali.');
+    }
+
+    function switchAdminSubtab(sub) {
+      const storesPanel = document.getElementById('adminSubStores');
+      const apiPanel = document.getElementById('adminSubApi');
+      const btnStores = document.getElementById('subtabStoresBtn');
+      const btnApi = document.getElementById('subtabApiBtn');
+
+      if (sub === 'stores') {
+        storesPanel.style.display = 'block';
+        apiPanel.style.display = 'none';
+        btnStores.classList.add('active');
+        btnApi.classList.remove('active');
+      } else {
+        storesPanel.style.display = 'none';
+        apiPanel.style.display = 'block';
+        btnStores.classList.remove('active');
+        btnApi.classList.add('active');
+      }
+    }
+
+    // =========================================================================
+    // 4. HTTP FETCH CLIENT KE APPS SCRIPT (GET & POST TEXT/PLAIN ANTI-CORS)
+    // =========================================================================
+    async function apiGetAll() {
+      const res = await fetch(GAS_API_URL, {
+        method: 'GET',
+        redirect: 'follow'
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'API Error');
+      return data;
+    }
+
+    async function apiPostAction(bodyObj) {
+      const res = await fetch(GAS_API_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify(bodyObj)
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || 'API Error');
+      return data;
+    }
+
+    function saveLocalCache() {
+      try {
+        localStorage.setItem(CACHE_KEY_STORES, JSON.stringify(storesData));
+        localStorage.setItem(CACHE_KEY_RCAS, JSON.stringify(rcaData));
+      } catch (e) {
+        console.warn('Cache storage penuh:', e);
+      }
+    }
+
+    function loadLocalCache() {
+      try {
+        const s = JSON.parse(localStorage.getItem(CACHE_KEY_STORES) || '[]');
+        const r = JSON.parse(localStorage.getItem(CACHE_KEY_RCAS) || '[]');
+        if (Array.isArray(s) && s.length > 0) storesData = s;
+        if (Array.isArray(r)) rcaData = r;
+      } catch (e) {
+        console.warn('Gagal membaca cache:', e);
+      }
+    }
+
+    async function syncNowFromCloud(silent = false) {
+      if (!silent) setLoading(true, 'Mengambil data terbaru dari Google Sheets...');
+      try {
+        const data = await apiGetAll();
+        storesData = data.stores || [];
+        rcaData = data.rcas || [];
+        saveLocalCache();
+        updateApiStatusUI(true);
+        refreshAllViews();
+        if (!silent) showToast('Data berhasil disinkronkan!');
+      } catch (err) {
+        console.error('Sync Cloud Error:', err);
+        loadLocalCache();
+        updateApiStatusUI(false, '⚠️ CACHE LOKAL (CEK KONEKSI)');
+        refreshAllViews();
+        if (!silent) alert('Gagal terhubung ke Google Sheets API: ' + err.message);
+      } finally {
+        if (!silent) setLoading(false);
+      }
+    }
+
+    // =========================================================================
+    // 5. LOGIKA KALENDER MINGGUAN (SENIN - MINGGU, 52 ATAU 53 WEEK PER TAHUN)
+    // =========================================================================
+    function formatDateID(dateObj) {
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      const m = months[dateObj.getMonth()];
+      const y = dateObj.getFullYear();
+      return `${d} ${m} ${y}`;
+    }
+
+    function getWeeksInYear(year) {
+      const jan4 = new Date(year, 0, 4);
+      const dayOfWeek = jan4.getDay() || 7;
+      const week1Monday = new Date(jan4);
+      week1Monday.setDate(jan4.getDate() - dayOfWeek + 1);
+
+      const dec28 = new Date(year, 11, 28);
+      const dec28Day = dec28.getDay() || 7;
+      const lastWeekMonday = new Date(dec28);
+      lastWeekMonday.setDate(dec28.getDate() - dec28Day + 1);
+
+      const totalWeeks = Math.round((lastWeekMonday - week1Monday) / (7 * 24 * 60 * 60 * 1000)) + 1;
+      const weeks = [];
+
+      for (let w = 1; w <= totalWeeks; w++) {
+        const start = new Date(week1Monday);
+        start.setDate(week1Monday.getDate() + (w - 1) * 7);
+        const end = new Date(start);
+        end.setDate(start.getDate() + 6);
+        weeks.push({
+          week: w,
+          start: start,
+          end: end,
+          label: `Week ${String(w).padStart(2, '0')}`,
+          rangeText: `${formatDateID(start)} – ${formatDateID(end)}`
+        });
+      }
+      return weeks;
+    }
+
+    function getCurrentISOWeekInfo() {
+      const now = new Date();
+      const target = new Date(now.valueOf());
+      const dayNr = (now.getDay() + 6) % 7;
+      target.setDate(target.getDate() - dayNr + 3);
+      const isoYear = target.getFullYear();
+      const weeks = getWeeksInYear(isoYear);
+      let currentW = 1;
+      for (const item of weeks) {
+        const endPlus = new Date(item.end);
+        endPlus.setHours(23, 59, 59, 999);
+        if (now >= item.start && now <= endPlus) {
+          currentW = item.week;
+          break;
+        }
+      }
+      return { year: isoYear, week: currentW };
+    }
+
+    function populateYearSelects() {
+      const cur = getCurrentISOWeekInfo();
+      const years = [cur.year - 1, cur.year, cur.year + 1, 2025, 2026];
+      const uniqueYears = [...new Set(years)].sort((a, b) => a - b);
+
+      const globalYear = document.getElementById('globalYearSelect');
+      const formYear = document.getElementById('formYear');
+      globalYear.innerHTML = '';
+      formYear.innerHTML = '';
+
+      uniqueYears.forEach(y => {
+        const wCount = getWeeksInYear(y).length;
+        globalYear.innerHTML += `<option value="${y}" ${y === cur.year ? 'selected' : ''}>${y} (${wCount}W)</option>`;
+        formYear.innerHTML += `<option value="${y}" ${y === cur.year ? 'selected' : ''}>${y} (${wCount} Week)</option>`;
+      });
+
+      populateGlobalWeeks(cur.year, cur.week);
+    }
+
+    function populateGlobalWeeks(year, selectedWeek = 'ALL') {
+      const weeks = getWeeksInYear(Number(year));
+      const sel = document.getElementById('globalWeekSelect');
+      sel.innerHTML = `<option value="ALL">Semua Week (${weeks.length}W)</option>`;
+      weeks.forEach(w => {
+        sel.innerHTML += `<option value="${w.week}" ${Number(selectedWeek) === w.week ? 'selected' : ''}>${w.label} (${w.rangeText})</option>`;
+      });
+      updateGlobalWeekBadge();
+    }
+
+    function updateGlobalWeekBadge() {
+      const y = Number(document.getElementById('globalYearSelect').value);
+      const wVal = document.getElementById('globalWeekSelect').value;
+      const weeks = getWeeksInYear(y);
+      const badge = document.getElementById('globalWeekRangeLabel');
+      if (wVal === 'ALL') {
+        badge.textContent = `Tahun ${y} • Total ${weeks.length} Week`;
+      } else {
+        const found = weeks.find(item => item.week === Number(wVal));
+        badge.textContent = found ? `Senin – Minggu: ${found.rangeText}` : '-';
+      }
+    }
+
+    function onGlobalYearChange() {
+      const y = document.getElementById('globalYearSelect').value;
+      populateGlobalWeeks(y, 'ALL');
+      refreshAllViews();
+    }
+
+    function onGlobalWeekChange() {
+      updateGlobalWeekBadge();
+      refreshAllViews();
+    }
+
+    function updateFormWeekOptions(selectedW = null) {
+      const y = Number(document.getElementById('formYear').value);
+      const weeks = getWeeksInYear(y);
+      const sel = document.getElementById('formWeek');
+      sel.innerHTML = '';
+      weeks.forEach(w => {
+        sel.innerHTML += `<option value="${w.week}" ${Number(selectedW) === w.week ? 'selected' : ''}>${w.label} (${w.rangeText})</option>`;
+      });
+      updateFormWeekPreview();
+    }
+
+    function updateFormWeekPreview() {
+      const y = Number(document.getElementById('formYear').value);
+      const w = Number(document.getElementById('formWeek').value);
+      const weeks = getWeeksInYear(y);
+      const found = weeks.find(item => item.week === w);
+      document.getElementById('formWeekRangePreview').textContent = found
+        ? `Periode Aktif: ${found.label} • Senin ${found.rangeText} Minggu`
+        : '-';
+    }
+
+    // =========================================================================
+    // 6. RENDERING VIEWS (DASHBOARD, TRACKER, STORES)
+    // =========================================================================
+    function getFilteredByGlobalPeriod() {
+      const y = Number(document.getElementById('globalYearSelect').value);
+      const w = document.getElementById('globalWeekSelect').value;
+      return rcaData.filter(item => {
+        if (Number(item.year) !== y) return false;
+        if (w !== 'ALL' && Number(item.week) !== Number(w)) return false;
+        return true;
+      });
+    }
+
+    function getRcaPhotosList(r) {
+      if (Array.isArray(r.photos) && r.photos.length > 0) {
+        return r.photos.filter(Boolean);
+      }
+      if (Array.isArray(r.photoLinks) && r.photoLinks.length > 0) {
+        return r.photoLinks.filter(Boolean);
+      }
+      return [];
+    }
+
+    function renderDashboard() {
+      const list = getFilteredByGlobalPeriod();
+      const y = document.getElementById('globalYearSelect').value;
+      const w = document.getElementById('globalWeekSelect').value;
+
+      document.getElementById('kpiPeriodLabel').textContent = w === 'ALL' ? `Tahun ${y}` : `W${w} - ${y}`;
+      document.getElementById('dashAreaBadge').textContent = w === 'ALL' ? `TAHUN ${y}` : `WEEK ${w}`;
+
+      const total = list.length;
+      const openCount = list.filter(x => x.status === 'Open').length;
+      const progCount = list.filter(x => x.status === 'On Progress').length;
+      const closedCount = list.filter(x => x.status === 'Closed').length;
+      const uniqueStores = new Set(list.map(x => x.storeCode)).size;
+      const rate = total > 0 ? Math.round((closedCount / total) * 100) : 0;
+
+      document.getElementById('kpiTotal').textContent = total;
+      document.getElementById('kpiStoreCount').textContent = `${uniqueStores} dari ${storesData.length} Store Melapor`;
+      document.getElementById('kpiOpen').textContent = openCount;
+      document.getElementById('kpiProgress').textContent = progCount;
+      document.getElementById('kpiClosed').textContent = closedCount;
+      document.getElementById('kpiCloseRate').textContent = `Completion Rate: ${rate}%`;
+
+      const areas = ['Kalsel', 'Kaltim', 'Kalteng', 'Kalbar', 'Kaltara'];
+      const areaColors = ['#FFE600', '#00E5FF', '#FF6B9E', '#00E676', '#B388FF'];
+      const areaContainer = document.getElementById('areaChartContainer');
+      areaContainer.innerHTML = '';
+
+      areas.forEach((area, idx) => {
+        const count = list.filter(x => x.area === area).length;
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+        areaContainer.innerHTML += `
+          <div class="bar-row">
+            <div class="bar-label-row">
+              <span>${area}</span>
+              <span class="mono">${count} RCA (${pct}%)</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${pct}%; background:${areaColors[idx]};"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      const catMap = {};
+      list.forEach(x => {
+        catMap[x.category] = (catMap[x.category] || 0) + 1;
+      });
+      const sortedCats = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+      const catContainer = document.getElementById('categoryChartContainer');
+      if (sortedCats.length === 0) {
+        catContainer.innerHTML = '<p style="font-size:13px; color:#555;">Belum ada data RCA pada periode ini.</p>';
+      } else {
+        catContainer.innerHTML = sortedCats.map(([cat, count]) => {
+          const pct = Math.round((count / total) * 100);
+          return `
+            <div class="bar-row">
+              <div class="bar-label-row">
+                <span>${cat}</span>
+                <span class="mono">${count} (${pct}%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:${pct}%; background:#FF9100;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const recentWrap = document.getElementById('recentRcaTableWrap');
+      if (list.length === 0) {
+        recentWrap.innerHTML = '<div style="padding:20px; text-align:center; font-weight:700;">Belum ada catatan RCA untuk periode yang dipilih.</div>';
+      } else {
+        const rows = list.slice().reverse().slice(0, 8).map(r => {
+          const badgeClass = r.status === 'Closed' ? 'badge-closed' : (r.status === 'On Progress' ? 'badge-progress' : 'badge-open');
+          const pList = getRcaPhotosList(r);
+          return `
+            <tr>
+              <td class="mono"><strong>W${String(r.week).padStart(2, '0')}</strong></td>
+              <td><strong>${r.storeName}</strong><br><small>${r.area}</small></td>
+              <td>${r.issue}</td>
+              <td>${r.actionPlan}</td>
+              <td><span class="badge ${badgeClass}">${r.status}</span></td>
+              <td class="mono">${pList.length} Foto</td>
+            </tr>
+          `;
+        }).join('');
+        recentWrap.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Week</th>
+                <th>Store</th>
+                <th>Temuan</th>
+                <th>Action Plan</th>
+                <th>Status</th>
+                <th>Bukti</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `;
+      }
+    }
+
+    function getCurrentlyFilteredRcas() {
+      const baseList = getFilteredByGlobalPeriod();
+      const fArea = document.getElementById('filterArea').value;
+      const fStore = document.getElementById('filterStore').value;
+      const fStatus = document.getElementById('filterStatus').value;
+      const fSearch = document.getElementById('filterSearch').value.toLowerCase().trim();
+
+      return baseList.filter(item => {
+        if (fArea !== 'ALL' && item.area !== fArea) return false;
+        if (fStore !== 'ALL' && item.storeCode !== fStore) return false;
+        if (fStatus !== 'ALL' && item.status !== fStatus) return false;
+        if (fSearch) {
+          const hay = `${item.storeName} ${item.issue} ${item.rootCause} ${item.actionPlan} ${item.pic} ${item.result}`.toLowerCase();
+          if (!hay.includes(fSearch)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderRcaList() {
+      const filtered = getCurrentlyFilteredRcas();
+      const container = document.getElementById('rcaCardsContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="panel" style="grid-column:1/-1; text-align:center; padding:40px;">
+            <h3>Tidak ada data RCA yang cocok dengan filter</h3>
+            <p style="margin:10px 0 18px;">Ubah filter Week/Area atau tambahkan laporan RCA baru.</p>
+            <button class="btn btn-success" onclick="openRcaModal()">+ Tambah RCA Baru</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.slice().reverse().map(r => {
+        const badgeClass = r.status === 'Closed' ? 'badge-closed' : (r.status === 'On Progress' ? 'badge-progress' : 'badge-open');
+        const photoList = getRcaPhotosList(r);
+
+        const photosHtml = photoList.length > 0
+          ? `<div class="photo-strip">${photoList.map((src, i) => `
+              <div class="photo-thumb-wrap" onclick="openLightboxByRca('${r.id}', ${i})" title="Klik untuk memperbesar foto #${i+1}">
+                <img src="${src}" class="photo-thumb" alt="Thumbnail Bukti #${i+1}">
+                <span class="photo-thumb-badge">PERBESAR #${i+1}</span>
+              </div>
+            `).join('')}</div>`
+          : `<span style="font-size:12px; color:#666;">Belum ada foto bukti diunggah.</span>`;
+
+        return `
+          <div class="rca-card">
+            <div>
+              <div class="rca-card-top">
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span class="badge badge-week">W${String(r.week).padStart(2, '0')}/${r.year}</span>
+                  <span class="badge badge-area">${r.area}</span>
+                </div>
+                <span class="badge ${badgeClass}">${r.status}</span>
+              </div>
+              <div class="rca-card-body">
+                <div>
+                  <div class="store-title">${r.storeName}</div>
+                  <div style="font-size:12px; margin-top:4px;" class="mono">📅 ${r.weekRange} • PIC: <strong>${r.pic}</strong></div>
+                </div>
+
+                <div class="rca-field">
+                  <div class="rca-field-label">1. Temuan Masalah (${r.category})</div>
+                  <div class="rca-field-text">${r.issue}</div>
+                </div>
+
+                <div class="rca-field">
+                  <div class="rca-field-label">2. Root Cause (Akar Masalah)</div>
+                  <div class="rca-field-text">${r.rootCause}</div>
+                </div>
+
+                <div class="rca-field" style="background:#FFFDE7;">
+                  <div class="rca-field-label">3. Action Plan (Due: ${r.dueDate})</div>
+                  <div class="rca-field-text">${r.actionPlan}</div>
+                </div>
+
+                <div class="rca-field" style="background:#E8F5E9;">
+                  <div class="rca-field-label">4. Hasil / Evaluasi</div>
+                  <div class="rca-field-text">${r.result || '-'}</div>
+                </div>
+
+                <div>
+                  <div class="rca-field-label" style="margin-bottom:6px;">5. Bukti Foto (${photoList.length}) — Klik thumbnail untuk perbesar</div>
+                  ${photosHtml}
+                </div>
+              </div>
+            </div>
+            <div class="rca-card-footer">
+              <button class="btn btn-primary" style="padding:7px 12px; font-size:12px;" onclick="editRca('${r.id}')">✏️ Edit / Update Hasil</button>
+              <button class="btn btn-pink" style="padding:7px 12px; font-size:12px;" onclick="deleteRca('${r.id}')">🗑️ Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderStores() {
+      const filterStoreSel = document.getElementById('filterStore');
+      const formStoreSel = document.getElementById('formStore');
+      const prevFilter = filterStoreSel.value;
+
+      filterStoreSel.innerHTML = '<option value="ALL">Semua Store</option>';
+      formStoreSel.innerHTML = '';
+
+      storesData.forEach(s => {
+        const opt = `<option value="${s.code}">[${s.area}] ${s.name} (${s.code})</option>`;
+        filterStoreSel.innerHTML += opt;
+        formStoreSel.innerHTML += opt;
+      });
+      if (prevFilter) filterStoreSel.value = prevFilter;
+
+      const tbody = document.getElementById('storeTableBody');
+      tbody.innerHTML = storesData.map(s => {
+        const count = rcaData.filter(r => r.storeCode === s.code).length;
+        return `
+          <tr>
+            <td class="mono"><strong>${s.code}</strong></td>
+            <td><strong>${s.name}</strong></td>
+            <td><span class="badge badge-area">${s.area}</span></td>
+            <td>${s.city}</td>
+            <td>${s.pic}</td>
+            <td class="mono">${count} RCA</td>
+            <td>
+              <button class="btn btn-pink" style="padding:5px 10px; font-size:11px;" onclick="deleteStore('${s.code}')">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function refreshAllViews() {
+      renderStores();
+      renderDashboard();
+      renderRcaList();
+    }
+
+    // =========================================================================
+    // 7. AUTO-FIT FOTO BERAPAPUN UKURANNYA KE APLIKASI (DATA URI BASE64)
+    // =========================================================================
+    function openRcaModal() {
+      document.getElementById('rcaForm').reset();
+      document.getElementById('editRcaId').value = '';
+      document.getElementById('modalTitle').textContent = 'Input Weekly RCA Baru';
+      currentEditingPhotos = [];
+      renderPhotoPreviews();
+
+      const cur = getCurrentISOWeekInfo();
+      const globalY = document.getElementById('globalYearSelect').value;
+      const globalW = document.getElementById('globalWeekSelect').value;
+
+      document.getElementById('formYear').value = globalY || cur.year;
+      updateFormWeekOptions(globalW !== 'ALL' ? globalW : cur.week);
+
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById('formDate').value = today;
+      document.getElementById('formDueDate').value = today;
+
+      document.getElementById('rcaModal').classList.add('open');
+    }
+
+    function editRca(id) {
+      const item = rcaData.find(r => r.id === id);
+      if (!item) return;
+
+      document.getElementById('editRcaId').value = item.id;
+      document.getElementById('modalTitle').textContent = 'Update RCA & Hasil Implementasi';
+      document.getElementById('formYear').value = item.year;
+      updateFormWeekOptions(item.week);
+
+      document.getElementById('formStore').value = item.storeCode;
+      document.getElementById('formDate').value = item.date;
+      document.getElementById('formCategory').value = item.category;
+      document.getElementById('formStatus').value = item.status;
+      document.getElementById('formPic').value = item.pic;
+      document.getElementById('formDueDate').value = item.dueDate;
+      document.getElementById('formIssue').value = item.issue;
+      document.getElementById('formRootCause').value = item.rootCause;
+      document.getElementById('formActionPlan').value = item.actionPlan;
+      document.getElementById('formResult').value = item.result || '';
+
+      currentEditingPhotos = [...getRcaPhotosList(item)];
+      renderPhotoPreviews();
+
+      document.getElementById('rcaModal').classList.add('open');
+    }
+
+    function closeRcaModal() {
+      document.getElementById('rcaModal').classList.remove('open');
+    }
+
+    const MAX_SHEET_PHOTO_JSON_CHARS = 47000;
+
+    function renderResizedDataUrl(img, maxSide, quality) {
+      let w = img.width || maxSide;
+      let h = img.height || maxSide;
+      if (w > maxSide || h > maxSide) {
+        if (w >= h) {
+          h = Math.round((h * maxSide) / w);
+          w = maxSide;
+        } else {
+          w = Math.round((w * maxSide) / h);
+          h = maxSide;
+        }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, w);
+      canvas.height = Math.max(1, h);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL('image/jpeg', quality);
+    }
+
+    function loadImageElementFromFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error('Gagal memuat gambar'));
+          img.src = e.target.result;
+        };
+        reader.onerror = () => reject(new Error('Gagal membaca file'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function fitImageToApp(file, maxSide = 640, quality = 0.52) {
+      try {
+        const img = await loadImageElementFromFile(file);
+        return renderResizedDataUrl(img, maxSide, quality);
+      } catch (e) {
+        return '';
+      }
+    }
+
+    async function rebalancePhotosForSheetLimit(photosArray) {
+      const list = Array.isArray(photosArray) ? photosArray.filter(Boolean) : [];
+      if (list.length === 0) return [];
+      if (JSON.stringify(list).length <= MAX_SHEET_PHOTO_JSON_CHARS) return list;
+
+      const profiles = [
+        { maxSide: 560, quality: 0.48 },
+        { maxSide: 480, quality: 0.42 },
+        { maxSide: 400, quality: 0.36 },
+        { maxSide: 320, quality: 0.30 }
+      ];
+
+      for (const prof of profiles) {
+        const recompressed = [];
+        for (const src of list) {
+          if (typeof src === 'string' && src.startsWith('data:image/')) {
+            const img = await new Promise((res) => {
+              const i = new Image();
+              i.onload = () => res(i);
+              i.onerror = () => res(null);
+              i.src = src;
+            });
+            if (img) {
+              recompressed.push(renderResizedDataUrl(img, prof.maxSide, prof.quality));
+            } else {
+              recompressed.push(src);
+            }
+          } else {
+            recompressed.push(src);
+          }
+        }
+        if (JSON.stringify(recompressed).length <= MAX_SHEET_PHOTO_JSON_CHARS) {
+          return recompressed;
+        }
+      }
+      return list;
+    }
+
+    async function handlePhotoUpload(event) {
+      const files = Array.from(event.target.files);
+      if (files.length === 0) return;
+      setLoading(true, 'Menyesuaikan ukuran foto agar pas dengan batas sel Google Sheets...');
+      try {
+        for (const file of files) {
+          const fittedBase64 = await fitImageToApp(file, 640, 0.52);
+          if (fittedBase64) currentEditingPhotos.push(fittedBase64);
+        }
+        currentEditingPhotos = await rebalancePhotosForSheetLimit(currentEditingPhotos);
+        renderPhotoPreviews();
+        const totalChars = JSON.stringify(currentEditingPhotos).length;
+        showToast(`📸 ${files.length} foto diproses (${Math.round(totalChars / 1000)}k / 47k karakter)`);
+      } finally {
+        setLoading(false);
+        event.target.value = '';
+      }
+    }
+
+    function removePreviewPhoto(idx) {
+      currentEditingPhotos.splice(idx, 1);
+      renderPhotoPreviews();
+    }
+
+    function renderPhotoPreviews() {
+      const grid = document.getElementById('photoPreviewGrid');
+      grid.innerHTML = currentEditingPhotos.map((src, idx) => `
+        <div class="preview-item">
+          <img src="${src}" alt="Preview">
+          <button type="button" class="preview-remove" onclick="removePreviewPhoto(${idx})">✕</button>
+        </div>
+      `).join('');
+    }
+
+    async function saveRca(e) {
+      e.preventDefault();
+      const year = Number(document.getElementById('formYear').value);
+      const week = Number(document.getElementById('formWeek').value);
+      const weeks = getWeeksInYear(year);
+      const wObj = weeks.find(w => w.week === week);
+
+      const storeCode = document.getElementById('formStore').value;
+      const storeObj = storesData.find(s => s.code === storeCode) || { name: storeCode, area: 'Kalsel' };
+      const existingId = document.getElementById('editRcaId').value;
+      const id = existingId || `RCA-${storeCode}-${year}-W${String(week).padStart(2, '0')}-${String(Date.now()).slice(-4)}`;
+
+      const record = {
+        id,
+        year,
+        week,
+        weekRange: wObj ? wObj.rangeText : '',
+        date: document.getElementById('formDate').value,
+        storeCode,
+        storeName: storeObj.name,
+        area: storeObj.area,
+        category: document.getElementById('formCategory').value,
+        status: document.getElementById('formStatus').value,
+        pic: document.getElementById('formPic').value,
+        dueDate: document.getElementById('formDueDate').value,
+        issue: document.getElementById('formIssue').value,
+        rootCause: document.getElementById('formRootCause').value,
+        actionPlan: document.getElementById('formActionPlan').value,
+        result: document.getElementById('formResult').value,
+        photos: await rebalancePhotosForSheetLimit([...currentEditingPhotos])
+      };
+
+      setLoading(true, 'Menyimpan data RCA & foto ke database...');
+      try {
+        const res = await apiPostAction({ action: 'saveRca', payload: record });
+        storesData = res.stores || storesData;
+        rcaData = res.rcas || rcaData;
+        saveLocalCache();
+        updateApiStatusUI(true);
+        closeRcaModal();
+        refreshAllViews();
+        showToast('✅ Data RCA & foto bukti tersimpan!');
+      } catch (err) {
+        alert('Gagal menyimpan ke Google Sheets API: ' + err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function deleteRca(id) {
+      if (!confirm('Hapus data RCA ini dari database?')) return;
+      setLoading(true, 'Menghapus baris RCA...');
+      try {
+        const res = await apiPostAction({ action: 'deleteRca', id: id });
+        rcaData = res.rcas || [];
+        saveLocalCache();
+        refreshAllViews();
+        showToast('🗑️ Data RCA dihapus.');
+      } catch (err) {
+        alert('Gagal menghapus RCA: ' + err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    // =========================================================================
+    // 8. MASTER STORE CRUD VIA REST API
+    // =========================================================================
+    async function addStore(e) {
+      e.preventDefault();
+      const newStore = {
+        code: document.getElementById('newStoreCode').value.trim().toUpperCase(),
+        name: document.getElementById('newStoreName').value.trim(),
+        area: document.getElementById('newStoreArea').value,
+        city: document.getElementById('newStoreCity').value.trim(),
+        pic: document.getElementById('newStorePic').value.trim(),
+        status: 'Active'
+      };
+
+      setLoading(true, 'Menyimpan store ke tab Master_Store...');
+      try {
+        const res = await apiPostAction({ action: 'saveStore', payload: newStore });
+        storesData = res.stores || storesData;
+        rcaData = res.rcas || rcaData;
+        saveLocalCache();
+        e.target.reset();
+        refreshAllViews();
+        showToast('✅ Store baru tersimpan ke Master_Store!');
+      } catch (err) {
+        alert('Gagal menyimpan store: ' + err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    async function deleteStore(code) {
+      if (!confirm(`Hapus store ${code} dari Master_Store?`)) return;
+      setLoading(true, 'Menghapus store dari Master_Store...');
+      try {
+        const res = await apiPostAction({ action: 'deleteStore', code: code });
+        storesData = res.stores || [];
+        saveLocalCache();
+        refreshAllViews();
+        showToast('🗑️ Store dihapus dari Master_Store.');
+      } catch (err) {
+        alert('Gagal menghapus store: ' + err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    // =========================================================================
+    // 9. EXPORT TO PDF (PRINT-READY REPORT) & BACKUP JSON
+    // =========================================================================
+    function escHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function exportPDF() {
+      const list = getCurrentlyFilteredRcas();
+      const y = document.getElementById('globalYearSelect').value;
+      const w = document.getElementById('globalWeekSelect').value;
+      const periodText = w === 'ALL' ? `Tahun ${y} (Semua Week)` : `Week ${String(w).padStart(2, '0')} - Tahun ${y}`;
+      const rangeText = document.getElementById('globalWeekRangeLabel').textContent;
+
+      const total = list.length;
+      const openCount = list.filter(x => x.status === 'Open').length;
+      const progCount = list.filter(x => x.status === 'On Progress').length;
+      const closedCount = list.filter(x => x.status === 'Closed').length;
+      const rate = total > 0 ? Math.round((closedCount / total) * 100) : 0;
+
+      const rowsHtml = list.length === 0
+        ? `<tr><td colspan="7" style="text-align:center; padding:18px;">Tidak ada data RCA pada periode yang dipilih.</td></tr>`
+        : list.map((r, i) => {
+          const photoCount = getRcaPhotosList(r).length;
+          return `
+            <tr>
+              <td style="text-align:center; font-weight:700;">${i + 1}</td>
+              <td><strong>W${String(r.week).padStart(2, '0')}</strong><br><small>${escHtml(r.date)}</small></td>
+              <td><strong>${escHtml(r.storeName)}</strong><br><small>${escHtml(r.area)} • Kode: ${escHtml(r.storeCode)}</small></td>
+              <td><strong>[${escHtml(r.category)}]</strong><br>${escHtml(r.issue)}<br><br><em>Akar Masalah:</em> ${escHtml(r.rootCause)}</td>
+              <td>${escHtml(r.actionPlan)}<br><br><strong>Due:</strong> ${escHtml(r.dueDate)}</td>
+              <td><strong>${escHtml(r.pic)}</strong><br>Status: <strong>${escHtml(r.status)}</strong></td>
+              <td>${escHtml(r.result || '-')}<br><small>(${photoCount} Foto Bukti)</small></td>
+            </tr>
+          `;
+        }).join('');
+
+      const printWin = window.open('', '_blank', 'width=1100,height=800');
+      if (!printWin) {
+        alert('Pop-up diblokir browser. Izinkan pop-up untuk Export to PDF.');
+        return;
+      }
+
+      printWin.document.write(`
+        <!DOCTYPE html>
+        <html lang="id">
+        <head>
+          <meta charset="UTF-8">
+          <title>Laporan Weekly RCA SnT Kalimantan - ${periodText}</title>
+          <style>
+            @page { size: A4 landscape; margin: 12mm; }
+            body { font-family: Arial, Helvetica, sans-serif; color: #111; font-size: 11px; line-height: 1.4; }
+            .doc-header { border: 3px solid #111; background: #FFE600; padding: 14px 18px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+            .doc-header h1 { margin: 0; font-size: 18px; text-transform: uppercase; }
+            .doc-meta { font-size: 11px; font-weight: bold; text-align: right; }
+            .kpi-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+            .kpi-box { border: 2px solid #111; padding: 8px 12px; background: #FAFAFA; }
+            .kpi-box strong { display: block; font-size: 18px; margin-top: 2px; }
+            table { width: 100%; border-collapse: collapse; }
+            th, td { border: 1.5px solid #111; padding: 7px 8px; vertical-align: top; text-align: left; }
+            th { background: #111; color: #FFE600; text-transform: uppercase; font-size: 10px; }
+            tr:nth-child(even) { background: #F9F9F9; }
+            .footer-note { margin-top: 12px; font-size: 10px; color: #555; display: flex; justify-content: space-between; }
+          </style>
+        </head>
+        <body>
+          <div class="doc-header">
+            <div>
+              <div style="font-size:10px; font-weight:bold; letter-spacing:1px;">SNT KALIMANTAN • OPERATIONAL EXCELLENCE</div>
+              <h1>LAPORAN WEEKLY ROOT CAUSE ANALYSIS (RCA)</h1>
+            </div>
+            <div class="doc-meta">
+              Periode: ${periodText}<br>
+              ${rangeText}<br>
+              Dicetak: ${new Date().toLocaleString('id-ID')}
+            </div>
+          </div>
+
+          <div class="kpi-bar">
+            <div class="kpi-box">TOTAL RCA<strong>${total}</strong></div>
+            <div class="kpi-box" style="background:#FFE4EC;">OPEN<strong>${openCount}</strong></div>
+            <div class="kpi-box" style="background:#FFF3E0;">ON PROGRESS<strong>${progCount}</strong></div>
+            <div class="kpi-box" style="background:#E8F5E9;">CLOSED (${rate}%)<strong>${closedCount}</strong></div>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th style="width:28px;">No</th>
+                <th style="width:72px;">Week/Tgl</th>
+                <th style="width:145px;">Store & Area</th>
+                <th style="width:240px;">Temuan & Root Cause</th>
+                <th style="width:200px;">Action Plan</th>
+                <th style="width:95px;">PIC & Status</th>
+                <th>Hasil / Evaluasi</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+
+          <div class="footer-note">
+            <span>Sumber Database: Weekly RCA Tracker All Store Kalimantan</span>
+            <span>Dokumen ini digenerate otomatis untuk keperluan evaluasi mingguan.</span>
+          </div>
+          <script>
+            window.onload = function() {
+              setTimeout(function() { window.print(); }, 350);
+            };
+          <\/script>
+        </body>
+        </html>
+      `);
+      printWin.document.close();
+    }
+
+    function exportJSON() {
+      const payload = { exportedAt: new Date().toISOString(), stores: storesData, rcas: rcaData };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Backup_RCA_Kalimantan_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      showToast('Backup JSON terunduh!');
+    }
+
+    // =========================================================================
+    // 10. NAVIGATION & LIGHTBOX FOTO BESAR DI DALAM APLIKASI
+    // =========================================================================
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('view-' + tabId).classList.add('active');
+      if (btnEl) btnEl.classList.add('active');
+    }
+
+    function openLightboxByRca(rcaId, photoIdx) {
+      const item = rcaData.find(r => r.id === rcaId);
+      if (!item) return;
+      const list = getRcaPhotosList(item);
+      if (list.length === 0) return;
+
+      activeLightboxPhotos = list;
+      activeLightboxIndex = Math.max(0, Math.min(photoIdx, list.length - 1));
+      activeLightboxTitle = `${item.storeName} (W${String(item.week).padStart(2, '0')}/${item.year}) — Bukti Foto`;
+
+      renderLightboxSlide();
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+
+    function renderLightboxSlide() {
+      const total = activeLightboxPhotos.length;
+      const idx = activeLightboxIndex;
+      document.getElementById('lightboxImage').src = activeLightboxPhotos[idx];
+      document.getElementById('lightboxCaption').textContent = `${activeLightboxTitle} #${idx + 1}`;
+      document.getElementById('lightboxCounter').textContent = `Foto ${idx + 1} / ${total}`;
+      document.getElementById('prevPhotoBtn').disabled = idx <= 0;
+      document.getElementById('nextPhotoBtn').disabled = idx >= total - 1;
+      document.getElementById('prevPhotoBtn').style.opacity = idx <= 0 ? '0.45' : '1';
+      document.getElementById('nextPhotoBtn').style.opacity = idx >= total - 1 ? '0.45' : '1';
+    }
+
+    function stepLightboxPhoto(delta) {
+      const nextIdx = activeLightboxIndex + delta;
+      if (nextIdx >= 0 && nextIdx < activeLightboxPhotos.length) {
+        activeLightboxIndex = nextIdx;
+        renderLightboxSlide();
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 3200);
+    }
+
+    // BOOTSTRAP APP
+    (async function boot() {
+      startLiveClock();
+      populateYearSelects();
+      loadLocalCache();
+      refreshAllViews();
+      await syncNowFromCloud(true);
+    })();
+  </script>
+</body>
+</html>
