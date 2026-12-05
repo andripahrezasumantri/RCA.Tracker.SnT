@@ -624,10 +624,40 @@
       margin-bottom: 6px;
     }
 
+    .photo-slots-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .photo-slots-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .slot-box {
+      border: 2px solid var(--black);
+      background: #FAFAFA;
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .slot-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
     .upload-zone {
-      border: 3px dashed var(--black);
+      border: 2.5px dashed var(--black);
       background: var(--surface);
-      padding: 18px;
+      padding: 14px;
       text-align: center;
       cursor: pointer;
     }
@@ -639,14 +669,14 @@
     .preview-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 12px;
+      gap: 10px;
+      margin-top: 10px;
     }
 
     .preview-item {
       position: relative;
-      width: 96px;
-      height: 96px;
+      width: 84px;
+      height: 84px;
       border: 2px solid var(--black);
       box-shadow: 3px 3px 0px var(--black);
     }
@@ -664,12 +694,13 @@
       background: var(--pink);
       border: 2px solid var(--black);
       font-weight: 700;
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 11px;
     }
 
     /* TABLE */
@@ -1111,14 +1142,38 @@
             <textarea id="formResult" rows="2" placeholder="Contoh: UPT & transaksi meningkat; viewers/order Live TikTok naik; jangkauan/kunjungan baru bertambah; dan turnover terkendali dengan tim lebih siap."></textarea>
           </div>
 
+          <!-- 2 SLOT UPLOAD FOTO OPSIONAL (TANPA UBAH STRUKTUR SHEET & KODE.GS) -->
           <div class="form-group form-full">
-            <label>Upload Foto Bukti (Berapapun ukurannya otomatis disesuaikan ke aplikasi)</label>
-            <div class="upload-zone" onclick="document.getElementById('photoInput').click()">
-              <strong>📸 KLIK UNTUK UPLOAD FOTO BUKTI</strong>
-              <p style="font-size:12px; margin-top:4px;">Mendukung foto ukuran berapa pun (JPG, PNG, WEBP) • Otomatis di-resize & dioptimalkan untuk tampilan aplikasi</p>
-              <input type="file" id="photoInput" accept="image/*" multiple style="display:none" onchange="handlePhotoUpload(event)">
+            <label>Foto Bukti (Opsional — Bisa Upload Keduanya atau Salah Satu Saja)</label>
+            <div class="photo-slots-grid">
+              <!-- SLOT 1: FOTO TEMUAN -->
+              <div class="slot-box">
+                <div class="slot-title-row">
+                  <span>1. Foto Temuan</span>
+                  <span class="badge badge-week" style="padding:2px 7px; font-size:10px;">OPSIONAL</span>
+                </div>
+                <div class="upload-zone" onclick="document.getElementById('photoInputTemuan').click()">
+                  <strong style="font-size:12.5px;">📸 UPLOAD FOTO TEMUAN</strong>
+                  <p style="font-size:11px; margin-top:3px; color:#555;">Kondisi/masalah saat ini (boleh kosong jika belum ada)</p>
+                  <input type="file" id="photoInputTemuan" accept="image/*" multiple style="display:none" onchange="handleSlotPhotoUpload(event, 'temuan')">
+                </div>
+                <div class="preview-grid" id="previewGridTemuan"></div>
+              </div>
+
+              <!-- SLOT 2: FOTO REALISASI -->
+              <div class="slot-box">
+                <div class="slot-title-row">
+                  <span>2. Foto Realisasi</span>
+                  <span class="badge badge-closed" style="padding:2px 7px; font-size:10px;">OPSIONAL</span>
+                </div>
+                <div class="upload-zone" onclick="document.getElementById('photoInputRealisasi').click()">
+                  <strong style="font-size:12.5px;">✅ UPLOAD FOTO REALISASI</strong>
+                  <p style="font-size:11px; margin-top:3px; color:#555;">Bukti realisasi action plan (boleh kosong jika belum ada)</p>
+                  <input type="file" id="photoInputRealisasi" accept="image/*" multiple style="display:none" onchange="handleSlotPhotoUpload(event, 'realisasi')">
+                </div>
+                <div class="preview-grid" id="previewGridRealisasi"></div>
+              </div>
             </div>
-            <div class="preview-grid" id="photoPreviewGrid"></div>
           </div>
 
           <div class="form-full" style="display:flex; justify-content:flex-end; gap:12px; margin-top:8px;">
@@ -1169,7 +1224,8 @@
 
     let storesData = [];
     let rcaData = [];
-    let currentEditingPhotos = [];
+    let temuanPhotos = [];
+    let realisasiPhotos = [];
     let isCloudConnected = false;
     let isAdminUnlocked = false;
 
@@ -1727,7 +1783,7 @@
                 <span class="photo-thumb-badge">PERBESAR #${i+1}</span>
               </div>
             `).join('')}</div>`
-          : `<span style="font-size:12px; color:#666;">Belum ada foto bukti diunggah.</span>`;
+          : `<span style="font-size:12px; color:#666;">Belum ada foto bukti diunggah (opsional).</span>`;
 
         return `
           <div class="rca-card">
@@ -1821,14 +1877,19 @@
     }
 
     // =========================================================================
-    // 7. AUTO-FIT FOTO BERAPAPUN UKURANNYA KE APLIKASI (DATA URI BASE64)
+    // 7. 2 SLOT FOTO OPSIONAL + AUTO-FIT KE APLIKASI (TANPA UBAH SHEET & KODE.GS)
     // =========================================================================
+    function getCombinedPhotosList() {
+      return [...temuanPhotos, ...realisasiPhotos].filter(Boolean);
+    }
+
     function openRcaModal() {
       document.getElementById('rcaForm').reset();
       document.getElementById('editRcaId').value = '';
       document.getElementById('modalTitle').textContent = 'Input Weekly RCA Baru';
-      currentEditingPhotos = [];
-      renderPhotoPreviews();
+      temuanPhotos = [];
+      realisasiPhotos = [];
+      renderAllSlotPreviews();
 
       const cur = getCurrentISOWeekInfo();
       const globalY = document.getElementById('globalYearSelect').value;
@@ -1864,8 +1925,10 @@
       document.getElementById('formActionPlan').value = item.actionPlan;
       document.getElementById('formResult').value = item.result || '';
 
-      currentEditingPhotos = [...getRcaPhotosList(item)];
-      renderPhotoPreviews();
+      const existingPhotos = [...getRcaPhotosList(item)];
+      temuanPhotos = existingPhotos.slice(0, 1);
+      realisasiPhotos = existingPhotos.slice(1);
+      renderAllSlotPreviews();
 
       document.getElementById('rcaModal').classList.add('open');
     }
@@ -1959,38 +2022,55 @@
       return list;
     }
 
-    async function handlePhotoUpload(event) {
+    async function rebalanceBothSlots() {
+      const combined = await rebalancePhotosForSheetLimit([...temuanPhotos, ...realisasiPhotos]);
+      const tLen = temuanPhotos.length;
+      temuanPhotos = combined.slice(0, tLen);
+      realisasiPhotos = combined.slice(tLen);
+    }
+
+    async function handleSlotPhotoUpload(event, slotType) {
       const files = Array.from(event.target.files);
       if (files.length === 0) return;
       setLoading(true, 'Menyesuaikan ukuran foto agar pas dengan batas sel Google Sheets...');
       try {
         for (const file of files) {
           const fittedBase64 = await fitImageToApp(file, 640, 0.52);
-          if (fittedBase64) currentEditingPhotos.push(fittedBase64);
+          if (fittedBase64) {
+            if (slotType === 'temuan') temuanPhotos.push(fittedBase64);
+            else realisasiPhotos.push(fittedBase64);
+          }
         }
-        currentEditingPhotos = await rebalancePhotosForSheetLimit(currentEditingPhotos);
-        renderPhotoPreviews();
-        const totalChars = JSON.stringify(currentEditingPhotos).length;
-        showToast(`📸 ${files.length} foto diproses (${Math.round(totalChars / 1000)}k / 47k karakter)`);
+        await rebalanceBothSlots();
+        renderAllSlotPreviews();
+        const totalChars = JSON.stringify(getCombinedPhotosList()).length;
+        const labelSlot = slotType === 'temuan' ? 'Foto Temuan' : 'Foto Realisasi';
+        showToast(`📸 ${files.length} ${labelSlot} ditambahkan (${Math.round(totalChars / 1000)}k / 47k karakter)`);
       } finally {
         setLoading(false);
         event.target.value = '';
       }
     }
 
-    function removePreviewPhoto(idx) {
-      currentEditingPhotos.splice(idx, 1);
-      renderPhotoPreviews();
+    function removeSlotPhoto(slotType, idx) {
+      if (slotType === 'temuan') temuanPhotos.splice(idx, 1);
+      else realisasiPhotos.splice(idx, 1);
+      renderAllSlotPreviews();
     }
 
-    function renderPhotoPreviews() {
-      const grid = document.getElementById('photoPreviewGrid');
-      grid.innerHTML = currentEditingPhotos.map((src, idx) => `
+    function renderSlotGrid(elId, arr, slotType) {
+      const grid = document.getElementById(elId);
+      grid.innerHTML = arr.map((src, idx) => `
         <div class="preview-item">
-          <img src="${src}" alt="Preview">
-          <button type="button" class="preview-remove" onclick="removePreviewPhoto(${idx})">✕</button>
+          <img src="${src}" alt="Preview ${slotType}">
+          <button type="button" class="preview-remove" onclick="removeSlotPhoto('${slotType}', ${idx})">✕</button>
         </div>
       `).join('');
+    }
+
+    function renderAllSlotPreviews() {
+      renderSlotGrid('previewGridTemuan', temuanPhotos, 'temuan');
+      renderSlotGrid('previewGridRealisasi', realisasiPhotos, 'realisasi');
     }
 
     async function saveRca(e) {
@@ -2004,6 +2084,8 @@
       const storeObj = storesData.find(s => s.code === storeCode) || { name: storeCode, area: 'Kalsel' };
       const existingId = document.getElementById('editRcaId').value;
       const id = existingId || `RCA-${storeCode}-${year}-W${String(week).padStart(2, '0')}-${String(Date.now()).slice(-4)}`;
+
+      await rebalanceBothSlots();
 
       const record = {
         id,
@@ -2022,7 +2104,7 @@
         rootCause: document.getElementById('formRootCause').value,
         actionPlan: document.getElementById('formActionPlan').value,
         result: document.getElementById('formResult').value,
-        photos: await rebalancePhotosForSheetLimit([...currentEditingPhotos])
+        photos: getCombinedPhotosList()
       };
 
       setLoading(true, 'Menyimpan data RCA & foto ke database...');
